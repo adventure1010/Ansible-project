@@ -1,0 +1,22 @@
+all:
+  vars:
+    ansible_user: ubuntu
+    ansible_ssh_private_key_file: moneyway.pem
+
+  children:
+    webservers:
+      hosts:
+        web01:
+          ansible_host: 172.31.30.141
+        web02:
+          ansible_host: 172.31.20.80
+
+    dbservers:
+      hosts:
+        db:
+          ansible_host: 172.31.26.136
+
+    dc_N.Virginia:
+      children:
+        webservers: {}
+        dbservers: {}
